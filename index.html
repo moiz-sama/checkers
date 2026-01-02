@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div class="container">
+        <h1>Checkers</h1>
+        <div class="game-info" id="gameInfo">White's Turn</div>
+        
+        <div class="board">
+            <!-- The checkerboard will be generated here by JavaScript -->
+        </div>
+
+        <div class="score-container">
+            <div class="score">
+                <span class="score-piece white"></span>
+                <span>White: <strong id="WhiteScore">12</strong></span>
+            </div>
+            <div class="score">
+                <span class="score-piece black"></span>
+                <span>Black: <strong id="blackScore">12</strong></span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="newGame()">New Game</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

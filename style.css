@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #352F44 0%, #5C5470 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FAF0E6;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #FAF0E6;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.game-info {
+    font-size: 1.5em;
+    margin: 20px 0;
+    min-height: 40px;
+    color: #B9B4C7;
+    font-weight: bold;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 70px);
+    grid-template-rows: repeat(8, 70px);
+    gap: 0;
+    margin: 20px auto;
+    border: 8px solid #B9B4C7;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    background: #FAF0E6;
+}
+
+.square {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.square.light {
+    background: #FAF0E6;
+}
+
+.square.dark {
+    background: #5C5470;
+}
+
+.square.selected {
+    background: #B9B4C7;
+    box-shadow: inset 0 0 20px rgba(250, 240, 230, 0.5);
+}
+
+.square.valid-move {
+    background: rgba(185, 180, 199, 0.6);
+    animation: glow 1s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.piece {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.piece:hover {
+    transform: scale(1.1);
+}
+
+.piece.white {
+    background: radial-gradient(circle at 30% 30%, #FAF0E6, #B9B4C7);
+    color: #352F44;
+    border: 3px solid #B9B4C7;
+}
+
+.piece.black {
+    background: radial-gradient(circle at 30% 30%, #5C5470, #352F44);
+    color: #FAF0E6;
+    border: 3px solid #352F44;
+}
+
+.piece.king::after {
+    content: '👑';
+    font-size: 0.6em;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.1em;
+    background: #B9B4C7;
+    color: #352F44;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: #FAF0E6;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.score-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(185, 180, 199, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.score {
+    font-size: 1.3em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score-piece {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.score-piece.white {
+    background: radial-gradient(circle at 30% 30%, #FAF0E6, #B9B4C7);
+    border: 2px solid #B9B4C7;
+}
+
+.score-piece.black {
+    background: radial-gradient(circle at 30% 30%, #5C5470, #352F44);
+    border: 2px solid #352F44;
+}
